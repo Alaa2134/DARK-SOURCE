@@ -1,0 +1,130 @@
+/*
+  Localizable.strings (English)
+  HORUS ARM — HORUS Robotics
+*/
+
+/* Brand */
+
+/* Axes */
+"axis_base" = "Base";
+"axis_shoulder" = "Shoulder";
+"axis_elbow" = "Elbow";
+"axis_gripper" = "Gripper";
+
+/* Speed */
+"speed" = "Speed";
+
+/* Modes */
+"mode_precision" = "Precision";
+"mode_dual" = "Dual Control";
+"joystick_hint" = "Drag to set movement speed. On release the knob recentres and the arm stays where it is.";
+
+/* Arm state */
+"silhouette_label" = "Arm pose diagram";
+"arm_frozen" = "Arm frozen: movement commands cannot be sent until the link is up.";
+
+/* Connection status */
+"status_unknown" = "Preparing Bluetooth";
+"status_unsupported" = "Bluetooth unavailable";
+"status_unauthorized" = "Bluetooth permission denied";
+"status_powered_off" = "Bluetooth is off";
+"status_disconnected" = "Disconnected";
+"status_scanning" = "Scanning";
+"status_connecting" = "Connecting";
+"status_connected" = "Connected";
+
+/* Actions */
+"action_connect" = "Connect";
+"action_disconnect" = "Disconnect";
+"action_reconnect" = "Reconnect";
+"action_home" = "Home";
+"action_stop" = "STOP";
+"action_stop_hint" = "Freeze all motion immediately";
+"action_cancel" = "Cancel";
+"action_done" = "Done";
+"action_save" = "Save";
+"action_run" = "Run";
+"action_delete" = "Delete";
+"action_rename" = "Rename";
+"action_overwrite" = "Overwrite with current pose";
+"action_ping" = "Test connection";
+"action_read_position" = "Read position";
+"action_language" = "Change language";
+"gripper_open" = "Open gripper";
+"gripper_close" = "Close gripper";
+
+/* Confirmations */
+"confirm_home_title" = "Return to the home pose?";
+"confirm_home_message" = "One or more axes are more than 30° away from home. Make sure the arm's path is clear before running it.";
+"confirm_preset_title" = "Run the saved pose?";
+
+/* Presets */
+"presets" = "Saved Poses";
+"preset_home" = "Home Pose";
+"preset_builtin" = "Built-in";
+"preset_custom" = "My Poses";
+"preset_current_pose" = "Current pose";
+"preset_save_current" = "Save current pose";
+"preset_save_title" = "Save a new pose";
+"preset_rename_title" = "Rename pose";
+"preset_name_placeholder" = "Pose name";
+"preset_empty" = "No saved poses yet.";
+"preset_footer" = "Swipe to delete, long-press to rename or overwrite, use Edit to reorder.";
+"preset_invalid_title" = "Invalid name";
+"preset_invalid_message" = "Enter a name that is not empty and no longer than 24 characters.";
+"preset_limit_reached" = "The saved pose limit has been reached.";
+"preset_run_hint" = "Asks for confirmation before moving the arm";
+
+/* Signal */
+"signal_label" = "Signal quality";
+"signal_unknown" = "Unknown";
+"signal_weak" = "Weak";
+"signal_fair" = "Fair";
+"signal_good" = "Good";
+"signal_excellent" = "Excellent";
+
+/* Diagnostics */
+"diagnostics" = "Diagnostics";
+"diag_device" = "Device name";
+"diag_uuid" = "Device UUID";
+"diag_service" = "Service UUID";
+"diag_rssi" = "Signal strength";
+"diag_last_out" = "Last command out";
+"diag_rate" = "Command rate";
+"diag_queue" = "Queued commands";
+"diag_duration" = "Connected for";
+"diag_no_data" = "Waiting for data";
+"diag_position" = "Position received";
+"diag_ack" = "Command acknowledged";
+"diag_pong" = "Ping reply";
+"diag_error" = "Controller error";
+"diag_unknown" = "Unrecognised reply";
+
+/* Errors */
+"error_bluetooth_off" = "Bluetooth is off. Turn it on in Settings and try again.";
+"error_unauthorized" = "Bluetooth permission was denied. Grant it to HORUS ARM in Settings.";
+"error_unsupported" = "This device does not support Bluetooth Low Energy.";
+"error_device_not_found" = "EEZYbotARM-MK2 was not found. Check that the ESP32 board is powered and nearby.";
+"error_connection_timeout" = "The connection timed out before it completed. Try again.";
+"error_connection_failed" = "The connection to the device could not be completed.";
+"error_discovery_failed" = "The device's services could not be discovered.";
+"error_service_missing" = "The UART service was not found on this device.";
+"error_characteristic_missing" = "The RX or TX characteristic was not found.";
+"error_notifications_failed" = "Notifications from the controller could not be enabled.";
+"error_write_failed" = "The command could not be written to the controller.";
+"error_unexpected_disconnect" = "The link dropped unexpectedly. Searching for the device again.";
+
+/* About */
+"about" = "About";
+"about_disclaimer" = "A student project by the HORUS Robotics team. This is not an official application of any university or organisation.";
+"about_protocol_title" = "BLE protocol";
+"about_device" = "Device name";
+"about_service" = "Service";
+"about_rx" = "RX (app writes)";
+"about_tx" = "TX (notifications)";
+"about_limits_title" = "Safe Mode";
+"about_privacy" = "The app talks to the arm directly over Bluetooth — no internet, accounts or cloud services. Saved poses stay on this device.";
+
+/* Credits */
+"developer" = "Developer";
+"college" = "Faculty of Artificial Intelligence";

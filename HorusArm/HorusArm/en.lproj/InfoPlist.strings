@@ -1,0 +1,5 @@
+/* InfoPlist.strings (English) — HORUS ARM */
+
+"CFBundleDisplayName" = "HORUS ARM";
+"NSBluetoothAlwaysUsageDescription" = "HORUS ARM uses Bluetooth to connect directly to the ESP32 board on the EEZYbotARM MK2 robot arm, send movement commands and receive joint angles. The app cannot control the arm without this permission, and Bluetooth is not used for anything else.";
+"NSBluetoothPeripheralUsageDescription" = "HORUS ARM uses Bluetooth to connect to the EEZYbotARM MK2 robot arm and send control commands to it.";
