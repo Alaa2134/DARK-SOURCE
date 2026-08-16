@@ -170,10 +170,12 @@ struct HorusActionButtonStyle: ButtonStyle {
     var isProminent: Bool = false
 
     func makeBody(configuration: Configuration) -> some View {
-        Body(configuration: configuration, tint: tint, isProminent: isProminent)
+        ActionButtonBody(configuration: configuration, tint: tint, isProminent: isProminent)
     }
 
-    private struct Body: View {
+    /// Deliberately not named `Body`: that would match `ButtonStyle`'s
+    /// associated type requirement and could not stay private.
+    private struct ActionButtonBody: View {
         let configuration: ButtonStyle.Configuration
         let tint: Color
         let isProminent: Bool
