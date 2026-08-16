@@ -192,8 +192,8 @@ transmission.
   supported without clipping, and every control has a VoiceOver label. The
   joysticks additionally expose adjustable actions for VoiceOver users;
   Precision mode is the fully accessible path.
-* Portrait is the shipping orientation. The layouts are scroll-based, so
-  enabling landscape in `Info.plist` does not break them.
+* Landscape is the primary layout — sticks or sliders on the flanks, the arm
+  and the action row down the middle. Portrait keeps the same pieces stacked.
 
 ## Project layout
 

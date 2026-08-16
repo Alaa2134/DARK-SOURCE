@@ -4,7 +4,6 @@
 */
 
 /* Brand */
-"tagline" = "دقة تتحرك";
 
 /* Axes */
 "axis_base" = "القاعدة";
@@ -14,20 +13,15 @@
 
 /* Speed */
 "speed" = "السرعة";
-"speed_subtitle" = "درجة في الثانية";
 
 /* Modes */
 "mode_precision" = "التحكم الدقيق";
 "mode_dual" = "التحكم المزدوج";
-"dual_hint" = "الذراع الأيسر: القاعدة والكتف · الأيمن: الكوع والماسك";
 "joystick_hint" = "اسحب للتحكم بالسرعة. عند الرفع يعود المقبض للمنتصف وتبقى الذراع مكانها.";
 
 /* Arm state */
-"arm_state" = "حالة الذراع";
-"arm_state_subtitle" = "عرض مباشر لزوايا المحاور الأربعة";
 "silhouette_label" = "مخطط وضعية الذراع";
 "arm_frozen" = "الذراع متوقفة: لا يمكن إرسال أوامر الحركة حتى يتم الاتصال.";
-"safe_mode_note" = "جميع الزوايا محصورة داخل الحدود الآمنة للذراع.";
 
 /* Connection status */
 "status_unknown" = "جارٍ تجهيز البلوتوث";
@@ -44,7 +38,6 @@
 "action_disconnect" = "فصل";
 "action_reconnect" = "إعادة اتصال";
 "action_home" = "الرئيسية";
-"action_home_hint" = "إرجاع الذراع إلى الوضعية الرئيسية";
 "action_stop" = "إيقاف";
 "action_stop_hint" = "إيقاف فوري لكل حركة";
 "action_cancel" = "إلغاء";
@@ -67,7 +60,6 @@
 
 /* Presets */
 "presets" = "الوضعيات المحفوظة";
-"presets_hint" = "فتح قائمة الوضعيات المحفوظة";
 "preset_home" = "الوضعية الرئيسية";
 "preset_builtin" = "وضعية مدمجة";
 "preset_custom" = "وضعياتي";
@@ -93,17 +85,14 @@
 
 /* Diagnostics */
 "diagnostics" = "التشخيص";
-"diagnostics_subtitle" = "تفاصيل الاتصال والبروتوكول";
 "diag_device" = "اسم الجهاز";
 "diag_uuid" = "معرّف الجهاز";
 "diag_service" = "معرّف الخدمة";
 "diag_rssi" = "قوة الإشارة";
-"diag_last_in" = "آخر سطر وارد";
 "diag_last_out" = "آخر أمر مُرسل";
 "diag_rate" = "معدل الأوامر";
 "diag_queue" = "أوامر في الانتظار";
 "diag_duration" = "مدة الاتصال";
-"diag_last_response" = "آخر رد من المتحكم";
 "diag_no_data" = "بانتظار البيانات";
 "diag_position" = "وضعية مستلمة";
 "diag_ack" = "تم تنفيذ الأمر";
@@ -127,13 +116,15 @@
 
 /* About */
 "about" = "حول التطبيق";
-"about_project_title" = "المشروع";
 "about_disclaimer" = "مشروع طلابي من فريق HORUS Robotics. هذا التطبيق ليس تطبيقاً رسمياً لأي جامعة أو جهة.";
 "about_protocol_title" = "بروتوكول BLE";
-"about_protocol_subtitle" = "خدمة Nordic UART · أوامر نصية تنتهي بسطر جديد";
 "about_device" = "اسم الجهاز";
 "about_service" = "الخدمة";
 "about_rx" = "قناة الإرسال RX";
 "about_tx" = "قناة الاستقبال TX";
 "about_limits_title" = "الوضع الآمن";
 "about_privacy" = "يعمل التطبيق عبر البلوتوث مباشرة دون إنترنت أو حسابات أو خدمات سحابية. تُحفظ الوضعيات على الجهاز فقط.";
+
+/* Credits */
+"developer" = "المطور";
+"college" = "كلية الذكاء الاصطناعي";

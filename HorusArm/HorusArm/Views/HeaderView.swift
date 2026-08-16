@@ -2,87 +2,78 @@
 //  HeaderView.swift
 //  HORUS ARM
 //
-//  Brand block and live connection chip.
+//  A single compact bar: mark, wordmark, live status and the sheet buttons.
+//  Deliberately terse — the control surface owns the screen.
 //
 
 import SwiftUI
 
-struct HeaderView: View {
+struct TopBar: View {
     @EnvironmentObject private var ble: BLEManager
     @EnvironmentObject private var loc: LocalizationManager
 
     let onPresets: () -> Void
+    let onDiagnostics: () -> Void
     let onAbout: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: HorusSpacing.sm) {
-            HStack(spacing: HorusSpacing.sm) {
-                HorusMarkView(size: 46, showsEnergyEdge: ble.state.isConnected)
+        HStack(spacing: HorusSpacing.sm) {
+            HorusMarkView(size: 34, showsEnergyEdge: ble.state.isConnected)
 
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(verbatim: "HORUS ARM")
-                        .font(HorusTypography.wordmark(23))
-                        .tracking(2)
-                        .foregroundStyle(HorusPalette.textPrimary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                    Text(verbatim: "EEZYbotARM MK2")
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(HorusPalette.textSecondary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                }
-                .accessibilityElement(children: .combine)
-
-                Spacer(minLength: HorusSpacing.xs)
-
-                HStack(spacing: HorusSpacing.xs) {
-                    iconButton(systemName: "globe",
-                               label: loc.t("action_language"),
-                               badge: loc.language.shortCode) {
-                        Haptics.selectionChanged()
-                        loc.toggleLanguage()
-                    }
-
-                    iconButton(systemName: "square.stack.3d.up.fill",
-                               label: loc.t("presets"),
-                               badge: nil,
-                               action: onPresets)
-
-                    iconButton(systemName: "info.circle",
-                               label: loc.t("about"),
-                               badge: nil,
-                               action: onAbout)
-                }
-            }
-
-            HStack(spacing: HorusSpacing.sm) {
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(verbatim: "HORUS ROBOTICS")
-                        .font(.caption2.weight(.bold))
-                        .tracking(1.6)
-                        .foregroundStyle(HorusPalette.gold)
-                    Text(loc.t("tagline"))
-                        .font(.caption2)
-                        .foregroundStyle(HorusPalette.textSecondary)
-                }
+            Text(verbatim: "HORUS ARM")
+                .font(HorusTypography.wordmark(19))
+                .tracking(2)
+                .foregroundStyle(HorusPalette.textPrimary)
                 .lineLimit(1)
-                .minimumScaleFactor(0.6)
-                .accessibilityElement(children: .combine)
+                .minimumScaleFactor(0.7)
+                .layoutPriority(1)
 
-                Spacer(minLength: HorusSpacing.xs)
+            Spacer(minLength: HorusSpacing.xs)
 
-                StatusChip(title: loc.t(ble.state.localizationKey),
-                           tint: ConnectionStyle.tint(for: ble.state),
-                           isPulsing: ble.state.isBusy)
+            statusButton
+
+            iconButton(systemName: "square.stack.3d.up.fill",
+                       label: loc.t("presets"),
+                       action: onPresets)
+
+            iconButton(systemName: "waveform.path.ecg",
+                       label: loc.t("diagnostics"),
+                       action: onDiagnostics)
+
+            iconButton(systemName: "globe",
+                       label: loc.t("action_language"),
+                       badge: loc.language.shortCode) {
+                Haptics.selectionChanged()
+                loc.toggleLanguage()
             }
+
+            iconButton(systemName: "info.circle",
+                       label: loc.t("about"),
+                       action: onAbout)
         }
     }
 
-    @ViewBuilder
+    /// Tapping the chip connects when idle and reconnects when live.
+    private var statusButton: some View {
+        Button {
+            if ble.state.isConnected || ble.state.isBusy {
+                ble.reconnect()
+            } else {
+                ble.connect()
+            }
+        } label: {
+            StatusChip(title: loc.t(ble.state.localizationKey),
+                       tint: ConnectionStyle.tint(for: ble.state),
+                       isPulsing: ble.state.isBusy)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(loc.t(ble.state.localizationKey))
+        .accessibilityHint(loc.t("action_connect"))
+    }
+
     private func iconButton(systemName: String,
                             label: String,
-                            badge: String?,
+                            badge: String? = nil,
                             action: @escaping () -> Void) -> some View {
         Button(action: action) {
             ZStack {
@@ -95,18 +86,16 @@ struct HeaderView: View {
                         .foregroundStyle(HorusPalette.gold)
                         .minimumScaleFactor(0.5)
                         .lineLimit(1)
-                        .padding(.horizontal, 2)
                 } else {
                     Image(systemName: systemName)
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(HorusPalette.gold)
                 }
             }
-            .frame(width: 38, height: 38)
+            .frame(width: 36, height: 36)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)
-        .accessibilityAddTraits(.isButton)
     }
 }
 

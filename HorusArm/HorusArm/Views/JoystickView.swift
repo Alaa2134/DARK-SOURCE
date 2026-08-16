@@ -16,6 +16,8 @@ struct JoystickView: View {
     /// Spoken instruction for VoiceOver users.
     let hint: String
     let isEnabled: Bool
+    /// Diameter of the pad. The layout sizes this to the space available.
+    var padSize: CGFloat = 178
 
     /// Called continuously with the normalized stick vector (y positive up).
     let onChange: (JoystickVector) -> Void
@@ -29,8 +31,7 @@ struct JoystickView: View {
     @State private var knobOffset: CGSize = .zero
     @State private var isDragging = false
 
-    private let padSize: CGFloat = 178
-    private let knobSize: CGFloat = 62
+    private var knobSize: CGFloat { padSize * 0.36 }
 
     private var travelRadius: CGFloat { (padSize - knobSize) / 2 }
 
@@ -158,7 +159,7 @@ struct JoystickView: View {
             Circle()
                 .strokeBorder(Color.white.opacity(0.25), lineWidth: 1)
             Image(systemName: "circle.grid.cross.fill")
-                .font(.system(size: 18, weight: .bold))
+                .font(.system(size: knobSize * 0.3, weight: .bold))
                 .foregroundStyle(HorusPalette.obsidian.opacity(0.55))
         }
         .frame(width: knobSize, height: knobSize)

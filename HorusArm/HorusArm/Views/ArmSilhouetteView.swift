@@ -12,6 +12,8 @@ import SwiftUI
 struct ArmSilhouetteView: View {
     let pose: ArmPose
     var isLive: Bool = true
+    /// Fixed height, or nil to fill the space the layout offers.
+    var height: CGFloat? = 148
 
     @EnvironmentObject private var loc: LocalizationManager
 
@@ -19,8 +21,8 @@ struct ArmSilhouetteView: View {
         Canvas { context, size in
             draw(in: &context, size: size)
         }
-        .frame(height: 148)
-        .frame(maxWidth: .infinity)
+        .frame(height: height)
+        .frame(maxWidth: .infinity, maxHeight: height == nil ? .infinity : nil)
         .background {
             RoundedRectangle(cornerRadius: HorusRadius.control, style: .continuous)
                 .fill(HorusPalette.obsidian.opacity(0.55))

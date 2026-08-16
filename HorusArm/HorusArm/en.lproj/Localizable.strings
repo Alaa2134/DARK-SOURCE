@@ -4,7 +4,6 @@
 */
 
 /* Brand */
-"tagline" = "Precision in Motion";
 
 /* Axes */
 "axis_base" = "Base";
@@ -14,20 +13,15 @@
 
 /* Speed */
 "speed" = "Speed";
-"speed_subtitle" = "Degrees per second";
 
 /* Modes */
 "mode_precision" = "Precision";
 "mode_dual" = "Dual Control";
-"dual_hint" = "Left stick: base and shoulder · Right stick: elbow and gripper";
 "joystick_hint" = "Drag to set movement speed. On release the knob recentres and the arm stays where it is.";
 
 /* Arm state */
-"arm_state" = "Arm State";
-"arm_state_subtitle" = "Live view of the four joint angles";
 "silhouette_label" = "Arm pose diagram";
 "arm_frozen" = "Arm frozen: movement commands cannot be sent until the link is up.";
-"safe_mode_note" = "All angles are clamped inside the arm's safe limits.";
 
 /* Connection status */
 "status_unknown" = "Preparing Bluetooth";
@@ -44,7 +38,6 @@
 "action_disconnect" = "Disconnect";
 "action_reconnect" = "Reconnect";
 "action_home" = "Home";
-"action_home_hint" = "Return the arm to its home pose";
 "action_stop" = "STOP";
 "action_stop_hint" = "Freeze all motion immediately";
 "action_cancel" = "Cancel";
@@ -67,7 +60,6 @@
 
 /* Presets */
 "presets" = "Saved Poses";
-"presets_hint" = "Open the saved pose list";
 "preset_home" = "Home Pose";
 "preset_builtin" = "Built-in";
 "preset_custom" = "My Poses";
@@ -93,17 +85,14 @@
 
 /* Diagnostics */
 "diagnostics" = "Diagnostics";
-"diagnostics_subtitle" = "Link and protocol details";
 "diag_device" = "Device name";
 "diag_uuid" = "Device UUID";
 "diag_service" = "Service UUID";
 "diag_rssi" = "Signal strength";
-"diag_last_in" = "Last line in";
 "diag_last_out" = "Last command out";
 "diag_rate" = "Command rate";
 "diag_queue" = "Queued commands";
 "diag_duration" = "Connected for";
-"diag_last_response" = "Latest controller response";
 "diag_no_data" = "Waiting for data";
 "diag_position" = "Position received";
 "diag_ack" = "Command acknowledged";
@@ -127,13 +116,15 @@
 
 /* About */
 "about" = "About";
-"about_project_title" = "Project";
 "about_disclaimer" = "A student project by the HORUS Robotics team. This is not an official application of any university or organisation.";
 "about_protocol_title" = "BLE protocol";
-"about_protocol_subtitle" = "Nordic UART service · newline-terminated text commands";
 "about_device" = "Device name";
 "about_service" = "Service";
 "about_rx" = "RX (app writes)";
 "about_tx" = "TX (notifications)";
 "about_limits_title" = "Safe Mode";
 "about_privacy" = "The app talks to the arm directly over Bluetooth — no internet, accounts or cloud services. Saved poses stay on this device.";
+
+/* Credits */
+"developer" = "Developer";
+"college" = "Faculty of Artificial Intelligence";

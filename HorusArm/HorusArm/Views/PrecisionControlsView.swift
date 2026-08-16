@@ -2,24 +2,37 @@
 //  PrecisionControlsView.swift
 //  HORUS ARM
 //
-//  Precision mode: one premium card per axis with a large one-degree slider
-//  and a compact arc gauge, plus the movement speed control shared by both
-//  control modes.
+//  Precision mode: one compact card per axis with a one-degree slider and an
+//  arc gauge, plus the movement speed control shared by both modes.
 //
 
 import SwiftUI
 
+/// Portrait stack: all four axes.
 struct PrecisionControlsView: View {
     var body: some View {
-        VStack(spacing: HorusSpacing.sm) {
+        VStack(spacing: HorusSpacing.xs) {
             ForEach(ArmAxis.allCases) { axis in
-                AxisControlCard(axis: axis)
+                AxisSliderCard(axis: axis)
             }
         }
     }
 }
 
-struct AxisControlCard: View {
+/// Landscape column: a subset of the axes.
+struct PrecisionColumn: View {
+    let axes: [ArmAxis]
+
+    var body: some View {
+        VStack(spacing: HorusSpacing.xs) {
+            ForEach(axes) { axis in
+                AxisSliderCard(axis: axis)
+            }
+        }
+    }
+}
+
+struct AxisSliderCard: View {
     let axis: ArmAxis
 
     @EnvironmentObject private var controller: ArmController
@@ -38,48 +51,42 @@ struct AxisControlCard: View {
     }
 
     var body: some View {
-        HorusCard(accent: HorusPalette.cyan, isHighlighted: isEditing) {
-            HStack(alignment: .center, spacing: HorusSpacing.md) {
-                gauge
+        HStack(spacing: HorusSpacing.sm) {
+            gauge
 
-                VStack(alignment: .leading, spacing: HorusSpacing.xs) {
-                    HStack(alignment: .firstTextBaseline) {
-                        Text(loc.t(axis.localizationKey))
-                            .font(HorusTypography.cardTitle)
-                            .foregroundStyle(HorusPalette.textPrimary)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(loc.t(axis.localizationKey))
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(HorusPalette.textPrimary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
 
-                        Spacer(minLength: HorusSpacing.xs)
+                    Spacer(minLength: HorusSpacing.xs)
 
-                        Text(loc.degrees(value))
-                            .font(HorusTypography.readout)
-                            .foregroundStyle(isEditing ? HorusPalette.cyan : HorusPalette.textPrimary)
-                    }
-
-                    Slider(value: sliderBinding,
-                           in: Double(axis.range.lowerBound)...Double(axis.range.upperBound),
-                           step: 1,
-                           onEditingChanged: { editing in
-                               isEditing = editing
-                               if editing { Haptics.selectionChanged() }
-                           })
-                    .tint(HorusPalette.cyan)
-                    .disabled(!controller.canControl)
-
-                    HStack {
-                        Text(loc.degrees(axis.range.lowerBound))
-                        Spacer(minLength: 0)
-                        Text(loc.degrees(axis.range.upperBound))
-                    }
-                    .font(.caption2)
-                    .foregroundStyle(HorusPalette.textSecondary)
-                    .accessibilityHidden(true)
+                    Text(loc.degrees(value))
+                        .font(HorusTypography.readoutSmall)
+                        .foregroundStyle(isEditing ? HorusPalette.cyan : HorusPalette.textSecondary)
                 }
+
+                Slider(value: sliderBinding,
+                       in: Double(axis.range.lowerBound)...Double(axis.range.upperBound),
+                       step: 1,
+                       onEditingChanged: { editing in
+                           isEditing = editing
+                           if editing { Haptics.selectionChanged() }
+                       })
+                .tint(HorusPalette.cyan)
+                .disabled(!controller.canControl)
             }
         }
-        .opacity(controller.canControl ? 1 : 0.55)
-        .horusAnimation(.easeOut(duration: 0.18), value: value, reduceMotion: reduceMotion)
+        .padding(.horizontal, HorusSpacing.sm)
+        .padding(.vertical, HorusSpacing.xs)
+        .horusCard(cornerRadius: HorusRadius.control,
+                   accent: HorusPalette.cyan,
+                   isHighlighted: isEditing)
+        .opacity(controller.canControl ? 1 : 0.5)
+        .horusAnimation(.easeOut(duration: 0.15), value: value, reduceMotion: reduceMotion)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(loc.t(axis.localizationKey))
         .accessibilityValue(loc.degrees(value))
@@ -89,18 +96,19 @@ struct AxisControlCard: View {
         ZStack {
             ArcGauge(progress: axis.normalized(value),
                      tint: isEditing ? HorusPalette.cyan : HorusPalette.gold,
-                     lineWidth: 5,
+                     lineWidth: 4,
                      isActive: controller.canControl)
-                .frame(width: 52, height: 52)
+                .frame(width: 44, height: 44)
 
             Text(loc.number(value))
-                .font(HorusTypography.readoutSmall)
+                .font(.caption.weight(.semibold).monospacedDigit())
                 .foregroundStyle(HorusPalette.textPrimary)
         }
         .accessibilityHidden(true)
     }
 }
 
+/// Movement speed. Transmitted once, when the drag ends.
 struct SpeedControlCard: View {
     @EnvironmentObject private var controller: ArmController
     @EnvironmentObject private var loc: LocalizationManager
@@ -115,17 +123,16 @@ struct SpeedControlCard: View {
     }
 
     var body: some View {
-        HorusCard(accent: HorusPalette.gold, isHighlighted: isEditing) {
-            HStack(alignment: .firstTextBaseline) {
-                HorusSectionHeader(title: loc.t("speed"),
-                                   subtitle: loc.t("speed_subtitle"),
-                                   systemImage: "gauge.with.dots.needle.67percent")
+        HStack(spacing: HorusSpacing.sm) {
+            Image(systemName: "gauge.with.dots.needle.67percent")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(HorusPalette.gold)
 
-                Text(loc.ltr("\(controller.speed) °/s"))
-                    .font(HorusTypography.readoutSmall)
-                    .foregroundStyle(isEditing ? HorusPalette.gold : HorusPalette.textPrimary)
-                    .layoutPriority(1)
-            }
+            Text(loc.t("speed"))
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(HorusPalette.textPrimary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
 
             Slider(value: binding,
                    in: Double(ArmCommand.speedRange.lowerBound)...Double(ArmCommand.speedRange.upperBound),
@@ -135,15 +142,24 @@ struct SpeedControlCard: View {
                        if editing {
                            Haptics.selectionChanged()
                        } else {
-                           // SPEED: is transmitted once, when the drag ends.
                            controller.commitSpeed()
                        }
                    })
             .tint(HorusPalette.gold)
             .disabled(!controller.canControl)
             .accessibilityLabel(loc.t("speed"))
-            .accessibilityValue(loc.ltr("\(controller.speed)"))
+            .accessibilityValue(loc.number(controller.speed))
+
+            Text(loc.number(controller.speed))
+                .font(HorusTypography.readoutSmall)
+                .foregroundStyle(isEditing ? HorusPalette.gold : HorusPalette.textSecondary)
+                .frame(minWidth: 34, alignment: .trailing)
         }
-        .opacity(controller.canControl ? 1 : 0.55)
+        .padding(.horizontal, HorusSpacing.sm)
+        .padding(.vertical, HorusSpacing.xs)
+        .horusCard(cornerRadius: HorusRadius.control,
+                   accent: HorusPalette.gold,
+                   isHighlighted: isEditing)
+        .opacity(controller.canControl ? 1 : 0.5)
     }
 }
