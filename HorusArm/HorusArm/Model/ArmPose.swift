@@ -57,7 +57,9 @@ enum ArmAxis: String, CaseIterable, Identifiable, Codable {
     }
 
     func clamp(_ value: Double) -> Double {
-        guard value.isFinite else { return Double(homeValue) }
+        // NaN has no ordering, so it falls back to the safe resting angle.
+        // Infinities do have one and clamp to the matching limit.
+        guard !value.isNaN else { return Double(homeValue) }
         return min(max(value, Double(range.lowerBound)), Double(range.upperBound))
     }
 
