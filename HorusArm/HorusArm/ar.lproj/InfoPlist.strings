@@ -1,0 +1,5 @@
+/* InfoPlist.strings (العربية) — HORUS ARM */
+
+"CFBundleDisplayName" = "HORUS ARM";
+"NSBluetoothAlwaysUsageDescription" = "يستخدم HORUS ARM البلوتوث للاتصال مباشرة بلوحة ESP32 الخاصة بذراع EEZYbotARM MK2 وإرسال أوامر الحركة واستقبال زوايا المفاصل. لا يعمل التطبيق بدون هذا الإذن، ولا يُستخدم البلوتوث لأي غرض آخر.";
+"NSBluetoothPeripheralUsageDescription" = "يستخدم HORUS ARM البلوتوث للاتصال بذراع EEZYbotARM MK2 وإرسال أوامر التحكم إليها.";

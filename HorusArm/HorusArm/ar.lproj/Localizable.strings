@@ -1,0 +1,139 @@
+/*
+  Localizable.strings (العربية)
+  HORUS ARM — HORUS Robotics
+*/
+
+/* Brand */
+"tagline" = "دقة تتحرك";
+
+/* Axes */
+"axis_base" = "القاعدة";
+"axis_shoulder" = "الكتف";
+"axis_elbow" = "الكوع";
+"axis_gripper" = "الماسك";
+
+/* Speed */
+"speed" = "السرعة";
+"speed_subtitle" = "درجة في الثانية";
+
+/* Modes */
+"mode_precision" = "التحكم الدقيق";
+"mode_dual" = "التحكم المزدوج";
+"dual_hint" = "الذراع الأيسر: القاعدة والكتف · الأيمن: الكوع والماسك";
+"joystick_hint" = "اسحب للتحكم بالسرعة. عند الرفع يعود المقبض للمنتصف وتبقى الذراع مكانها.";
+
+/* Arm state */
+"arm_state" = "حالة الذراع";
+"arm_state_subtitle" = "عرض مباشر لزوايا المحاور الأربعة";
+"silhouette_label" = "مخطط وضعية الذراع";
+"arm_frozen" = "الذراع متوقفة: لا يمكن إرسال أوامر الحركة حتى يتم الاتصال.";
+"safe_mode_note" = "جميع الزوايا محصورة داخل الحدود الآمنة للذراع.";
+
+/* Connection status */
+"status_unknown" = "جارٍ تجهيز البلوتوث";
+"status_unsupported" = "البلوتوث غير مدعوم";
+"status_unauthorized" = "إذن البلوتوث مرفوض";
+"status_powered_off" = "البلوتوث مغلق";
+"status_disconnected" = "غير متصل";
+"status_scanning" = "جارٍ البحث";
+"status_connecting" = "جارٍ الاتصال";
+"status_connected" = "متصل";
+
+/* Actions */
+"action_connect" = "اتصال";
+"action_disconnect" = "فصل";
+"action_reconnect" = "إعادة اتصال";
+"action_home" = "الرئيسية";
+"action_home_hint" = "إرجاع الذراع إلى الوضعية الرئيسية";
+"action_stop" = "إيقاف";
+"action_stop_hint" = "إيقاف فوري لكل حركة";
+"action_cancel" = "إلغاء";
+"action_done" = "تم";
+"action_save" = "حفظ";
+"action_run" = "تشغيل";
+"action_delete" = "حذف";
+"action_rename" = "إعادة تسمية";
+"action_overwrite" = "استبدال بالوضعية الحالية";
+"action_ping" = "اختبار الاتصال";
+"action_read_position" = "قراءة الوضعية";
+"action_language" = "تغيير اللغة";
+"gripper_open" = "فتح الماسك";
+"gripper_close" = "إغلاق الماسك";
+
+/* Confirmations */
+"confirm_home_title" = "الرجوع إلى الوضعية الرئيسية؟";
+"confirm_home_message" = "أحد المحاور يبعد أكثر من ٣٠ درجة عن وضعية الراحة. تأكد من خلو مسار الذراع قبل التنفيذ.";
+"confirm_preset_title" = "تشغيل الوضعية المحفوظة؟";
+
+/* Presets */
+"presets" = "الوضعيات المحفوظة";
+"presets_hint" = "فتح قائمة الوضعيات المحفوظة";
+"preset_home" = "الوضعية الرئيسية";
+"preset_builtin" = "وضعية مدمجة";
+"preset_custom" = "وضعياتي";
+"preset_current_pose" = "الوضعية الحالية";
+"preset_save_current" = "حفظ الوضعية الحالية";
+"preset_save_title" = "حفظ وضعية جديدة";
+"preset_rename_title" = "إعادة تسمية الوضعية";
+"preset_name_placeholder" = "اسم الوضعية";
+"preset_empty" = "لا توجد وضعيات محفوظة بعد.";
+"preset_footer" = "اسحب للحذف، واضغط مطولاً لإعادة التسمية أو الاستبدال، واستخدم زر التحرير لإعادة الترتيب.";
+"preset_invalid_title" = "اسم غير صالح";
+"preset_invalid_message" = "أدخل اسماً غير فارغ لا يتجاوز ٢٤ حرفاً.";
+"preset_limit_reached" = "تم الوصول إلى الحد الأقصى لعدد الوضعيات المحفوظة.";
+"preset_run_hint" = "يتطلب تأكيداً قبل تحريك الذراع";
+
+/* Signal */
+"signal_label" = "جودة الإشارة";
+"signal_unknown" = "غير معروفة";
+"signal_weak" = "ضعيفة";
+"signal_fair" = "مقبولة";
+"signal_good" = "جيدة";
+"signal_excellent" = "ممتازة";
+
+/* Diagnostics */
+"diagnostics" = "التشخيص";
+"diagnostics_subtitle" = "تفاصيل الاتصال والبروتوكول";
+"diag_device" = "اسم الجهاز";
+"diag_uuid" = "معرّف الجهاز";
+"diag_service" = "معرّف الخدمة";
+"diag_rssi" = "قوة الإشارة";
+"diag_last_in" = "آخر سطر وارد";
+"diag_last_out" = "آخر أمر مُرسل";
+"diag_rate" = "معدل الأوامر";
+"diag_queue" = "أوامر في الانتظار";
+"diag_duration" = "مدة الاتصال";
+"diag_last_response" = "آخر رد من المتحكم";
+"diag_no_data" = "بانتظار البيانات";
+"diag_position" = "وضعية مستلمة";
+"diag_ack" = "تم تنفيذ الأمر";
+"diag_pong" = "رد الاختبار";
+"diag_error" = "خطأ من المتحكم";
+"diag_unknown" = "رد غير معروف";
+
+/* Errors */
+"error_bluetooth_off" = "البلوتوث مغلق. شغّله من الإعدادات ثم أعد المحاولة.";
+"error_unauthorized" = "إذن البلوتوث مرفوض. افتح الإعدادات وامنح التطبيق إذن البلوتوث.";
+"error_unsupported" = "هذا الجهاز لا يدعم البلوتوث منخفض الطاقة.";
+"error_device_not_found" = "لم يتم العثور على EEZYbotARM-MK2. تأكد من تشغيل لوحة ESP32 وقربها من الهاتف.";
+"error_connection_timeout" = "انتهت مهلة الاتصال قبل اكتماله. حاول مرة أخرى.";
+"error_connection_failed" = "تعذّر إتمام الاتصال بالجهاز.";
+"error_discovery_failed" = "تعذّر اكتشاف خدمات الجهاز.";
+"error_service_missing" = "لم يتم العثور على خدمة UART على هذا الجهاز.";
+"error_characteristic_missing" = "لم يتم العثور على قناة الإرسال أو الاستقبال.";
+"error_notifications_failed" = "تعذّر تفعيل استقبال الإشعارات من المتحكم.";
+"error_write_failed" = "فشل إرسال الأمر إلى المتحكم.";
+"error_unexpected_disconnect" = "انقطع الاتصال بشكل غير متوقع. جارٍ البحث عن الجهاز من جديد.";
+
+/* About */
+"about" = "حول التطبيق";
+"about_project_title" = "المشروع";
+"about_disclaimer" = "مشروع طلابي من فريق HORUS Robotics. هذا التطبيق ليس تطبيقاً رسمياً لأي جامعة أو جهة.";
+"about_protocol_title" = "بروتوكول BLE";
+"about_protocol_subtitle" = "خدمة Nordic UART · أوامر نصية تنتهي بسطر جديد";
+"about_device" = "اسم الجهاز";
+"about_service" = "الخدمة";
+"about_rx" = "قناة الإرسال RX";
+"about_tx" = "قناة الاستقبال TX";
+"about_limits_title" = "الوضع الآمن";
+"about_privacy" = "يعمل التطبيق عبر البلوتوث مباشرة دون إنترنت أو حسابات أو خدمات سحابية. تُحفظ الوضعيات على الجهاز فقط.";
