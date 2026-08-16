@@ -1,0 +1,99 @@
+name: HORUS ARM iOS
+
+# Builds the HORUS ARM iPhone app on a macOS runner, runs the unit tests and
+# uploads an unsigned .ipa as a workflow artifact.
+#
+# An unsigned .ipa cannot be installed on a stock iPhone as-is: sign it with
+# your own Apple ID (Sideloadly / AltStore) or build a signed archive from
+# Xcode with a paid developer account.
+
+on:
+  push:
+    paths:
+      - "HorusArm/**"
+      - ".github/workflows/horus-arm-ios.yml"
+  pull_request:
+    paths:
+      - "HorusArm/**"
+      - ".github/workflows/horus-arm-ios.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: horus-arm-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Test and package unsigned IPA
+    runs-on: macos-latest
+
+    env:
+      PROJECT: HorusArm/HorusArm.xcodeproj
+      SCHEME: HorusArm
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Pick an available iPhone simulator
+        id: simulator
+        run: |
+          set -euo pipefail
+          xcrun simctl list devices available --json > devices.json
+          UDID=$(python3 -c "import json;d=json.load(open('devices.json'))['devices'];c=[(r,x['name'],x['udid']) for r,v in d.items() if 'iOS' in r for x in v if x.get('isAvailable') and 'iPhone' in x['name']];print(sorted(c)[-1][2] if c else '')")
+          if [ -z "$UDID" ]; then
+            echo "No iPhone simulator is available on this runner." >&2
+            xcrun simctl list devices available >&2
+            exit 1
+          fi
+          echo "Using simulator $UDID"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Run unit tests
+        run: |
+          set -euo pipefail
+          xcodebuild test \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -destination "id=${{ steps.simulator.outputs.udid }}" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Archive for device (unsigned)
+        run: |
+          set -euo pipefail
+          xcodebuild archive \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/HorusArm.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_STYLE=Manual \
+            DEVELOPMENT_TEAM="" \
+            PROVISIONING_PROFILE_SPECIFIER=""
+
+      - name: Package the .ipa
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/HorusArm.xcarchive/Products/Applications/HorusArm.app"
+          test -d "$APP"
+          rm -rf "$RUNNER_TEMP/Payload"
+          mkdir -p "$RUNNER_TEMP/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/Payload/"
+          (cd "$RUNNER_TEMP" && zip -qry HorusArm-unsigned.ipa Payload)
+          ls -lh "$RUNNER_TEMP/HorusArm-unsigned.ipa"
+
+      - name: Upload the .ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: HorusArm-unsigned-ipa
+          path: ${{ runner.temp }}/HorusArm-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
